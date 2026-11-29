@@ -35,6 +35,7 @@ body.night {
 }
 
 // indented code blocks
+code,
 pre:has(>code) {
   background-color: var(--chroma-bg);
   color: var(--chroma-fg);

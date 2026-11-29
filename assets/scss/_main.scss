@@ -46,16 +46,24 @@ h1 {
 h2 {
   font-size: $h1 - 2 * $h-diff;
   margin: 20px auto;
+
+  &:not(:first-child) {
+    margin-top: calc(20px + 1em);
+  }
 }
 
 h3 {
   font-size: $h1 - 3 * $h-diff;
   margin: 20px auto;
+  margin-top: calc(10px + 1em);
 }
 
 h4 {
   font-size: $h1 - 3 * $h-diff;
   padding: 20px auto;
+  margin-top: calc(5px + 1em);
+  margin-bottom: 1rem;
+  font-weight: 700;
 }
 
 h5 {
@@ -66,6 +74,53 @@ h5 {
 h6 {
   font-size: $h1 - 3 * $h-diff - 2;
   padding: 10px auto;
+}
+
+ul, ol {
+  list-style-position: outside;
+}
+
+u,
+underline {
+  text-decoration: underline;
+  text-decoration-color: var(--gray);
+}
+
+i,
+em,
+.mark,
+mark {
+  background: var(--mark);
+  font-style: normal;
+  padding: 0 .2em;
+}
+
+b,
+strong {
+  background: var(--emphasis-accent);
+  color: var(--color-text-dark) !important;
+  padding: 0 .2em;
+  font-weight: normal;
+}
+
+hr {
+  padding: 0;
+  border: none;
+  width: 100%;
+  display: block;
+  text-align: center;
+  height: var(--hr-height);
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+
+  &::after {
+    content: "//";
+    // content: "\12199";
+    // content: "⁂";
+    // content: "❡";
+    color: var(--dark-gray);
+    font-size: var(--hr-height);
+  }
 }
 
 textarea,
@@ -85,11 +140,16 @@ button {
   cursor: pointer;
 }
 
+time {
+  font: $mono-font-list;
+}
+
 // inline code
 code {
   color: var(--emphasis-accent);
   background: rgba($color-accent, 0.07);
-  padding: 2px 5px;
+  padding-top: .2rem;
+  padding-bottom: .2rem;
   border-radius: 3px;
   font-family: $mono-font-list;
 
@@ -99,6 +159,7 @@ code {
 }
 
 // indented code block
+// ``` with no language, no guess in hugo config
 pre:has(>code) {
   background: rgba($color-accent, 0.07);
   padding: 12px 15px;
@@ -115,9 +176,8 @@ pre:has(>code) {
 }
 
 // fenced code block
+// see plugins/_codefence for colours
 .chroma {
-  //background: rgba(46,46,46, 1) !important;
-  //color: rgba(255,255,255, 1);
   background: rgba($color-accent, 0.07);
   padding: 12px 15px;
   border-radius: 5px;
@@ -138,45 +198,154 @@ pre:has(>code) {
   }
 }
 
+// don't allow code block to grow too long
+.highlight > .chroma {
+  max-height: 256px;
+  overflow: auto;
+
+  & > .lntable {
+    overflow: visible;
+  }
+}
+
+// normal blockquote
+// blockquote, blockquote.twitter-tweet {
+//   padding: 1rem 20px 0 20px;
+//   border-left: 3px solid rgba($color-accent, 0.7);
+// }
+
+// borderless blockquote
+blockquote, blockquote.twitter-tweet {
+  padding-top: 1rem;
+  padding-left: calc(var(--page-margin) + 3px + 3vw);
+  padding-right: calc(var(--page-margin) + 3px + 3vw);
+  padding-bottom: 0;
+  border-left: none;
+  margin-left: calc(-1 * var(--page-margin));
+  margin-right: calc(-1 * var(--page-margin));
+}
+
 blockquote {
-  padding: 10px 20px;
-  border-left: 3px solid rgba($color-accent, 0.7);
   color: var(--emphasis-accent);
   background: rgba($color-accent, 0.05);
+
+  overflow: auto;
+  // to keep margin of last child
+  // https://stackoverflow.com/a/1939980
 
   body.night & {
     background: rgba($color-accent, 0.2);
   }
 
-  p {
-    margin-bottom: 0;
+  &,
+  *:not(a):not(code) {
+    color: var(--color-text);
   }
 
-  * {
-    color: var(--emphasis-accent);
+  p, footer {
+    margin-bottom: 1rem;
+  }
 
-    body.night & {
-      color: var(--middle-accent);
+  // * {
+  //   color: var(--emphasis-accent);
+
+  //   body.night & {
+  //     color: var(--middle-accent);
+  //   }
+  // }
+
+  hr {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+
+    &::after {
+      display: inline-block;
+      content: "\27BF";
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
     }
+  }
+
+  &.twitter-tweet {
+    padding-bottom: 1rem;
+    font: initial;
+    color: initial;
   }
 }
 
 img {
+  object-fit: contain;
+  max-width: 100%;
+  overflow: hidden;
+
   body.night & {
     opacity: 0.8;
   }
 }
 
+figure {
+  margin-block-start: 0; // keep only end margin
+  display: inline-block;
+  margin-left: 0.5rem;
+  margin-right: 0.5rem;
+
+  figcaption {
+    text-align: center;
+
+    p:last-of-type {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// fold
+details {
+  margin-bottom: 1rem;
+
+  // &[open] summary {
+  //   margin-bottom: 1rem;
+  // }
+  summary:not([class]),
+  .fold__details {
+    // https://stackoverflow.com/a/22183475
+    background: rgba($color-accent, 0.07);
+    padding-left: var(--page-margin);
+    padding-right: var(--page-margin);
+    margin-left: calc(-1 * var(--page-margin));
+    margin-right: calc(-1 * var(--page-margin));
+  }
+
+  .fold__details {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+
+    *:last-child,
+    *:last-child:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
 a {
   color: $color-accent;
+  text-decoration: underline;
+  text-decoration-color: var(--light-gray);
 
   body.night & {
     color: var(--emphasis-accent);
   }
 
+  &:visited,
+  body.night &.visited {
+    color: var(--dark-gray);
+  }
+
   &:hover {
     color: darken($color-accent, 10%);
     text-underline-position: under;
+
+    text-decoration: underline;
+    text-decoration-color: inherit;
 
     body.night & {
       color: var(--middle-accent);
@@ -188,6 +357,19 @@ a {
       text-decoration: none !important;
     }
   }
+}
+
+.footnote-ref {
+  padding: 0 4px;
+  border: 1px solid var(--light-gray);
+  border-radius: 5px;
+  text-decoration: none;
+  margin-left: 2px;
+  margin-right: 2px;
+}
+
+footer {
+  display: inline-block;
 }
 
 .a-block {

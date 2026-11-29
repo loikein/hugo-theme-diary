@@ -52,8 +52,10 @@
             }
 
             .post-item-title {
-              font-size: $post-title-size;
-              font-weight: 500;
+              // font-size: $post-title-size;
+              // font-weight: 500;
+              font-size: 20px;
+              font-weight: 400;
               font-style: normal;
               margin-bottom: 10px;
               line-height: 1.5em;
@@ -65,8 +67,11 @@
             }
 
             .post-item-title-small {
-              font-size: $tag-category-title-size;
+              // font-size: $tag-category-title-size;
               margin-bottom: 0;
+              font-size: 18px;
+              color: var(--gray);
+              font-weight: bolder;
 
               @media screen and (max-width: $single-column-max-width) {
                 font-size: $single-column-tag-category-title-size;
@@ -324,7 +329,8 @@
     }
 
     .post-body-wrapper {
-      padding: 30px 35px 35px 35px;
+      // padding: 30px 35px 35px 35px;
+      padding: 31px var(--page-margin) 35px;
 
       @media screen and (max-width: $single-column-max-width) {
         padding: 20px 20px 35px 20px;
@@ -336,12 +342,6 @@
 
         * {
           word-wrap: break-word;
-        }
-
-        img {
-          max-width: 100%;
-          border-radius: 5px;
-          overflow: hidden;
         }
 
         @media screen and (max-width: $single-column-max-width) {

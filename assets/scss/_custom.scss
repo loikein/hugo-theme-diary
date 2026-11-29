@@ -1,7 +1,58 @@
-// create /your-website/assets/scss/_custom.scss,
-// and put your custom styles there.
+// create your-website/assets/scss/_custom.scss
+// and put your custom styles there to overwrite this file
 
 // important note:
 // when writing rgba directly,
 // do not write alpha like 7%, otherwise scss will convert to hex
 // write 0.07 instead
+
+// experimental (CSS Selectors Level 4 WD)
+.post-body li:has(>input[checked="checked"]),
+.post-body li:has(>input:checked) {
+  text-decoration: line-through;
+}
+
+body.night .post-body {
+  blockquote {
+    *:not(a) {
+      color: var(--color-text);
+    }
+
+    a * {
+      color: inherit !important;
+    }
+
+    b, strong {
+      color: var(--color-text-dark);
+    }
+  }
+
+  dl,
+  dt,
+  dd,
+  .post-series dl,
+  .post-series dt,
+  .post-series dd {
+    color: #e6e6e6;
+  }
+
+  ruby,
+  ruby *,
+  summary {
+    color: #e6e6e6;
+  }
+
+  .table th,
+  .table td {
+    border-top-color: var(--light-gray);
+    border-bottom-color: var(--light-gray);
+  }
+
+  .table-striped tbody tr:nth-of-type(2n+1) {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+
+  .table-hover tbody tr:hover {
+    background-color: rgba(255, 255, 255, .075);
+  }
+}

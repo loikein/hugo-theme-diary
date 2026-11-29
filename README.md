@@ -22,7 +22,7 @@ Use:
 {{< link-card "www.github.com" >}}
 ```
 
-Config: (Add to `hugo.yaml`. For toml, please use any online yaml-to-toml converter)
+Config: Add to `hugo.yaml`. For toml, please use any online yaml-to-toml converter, or refer to [exampleSite/hugo.toml](https://github.com/loikein/hugo-theme-diary/blob/main/exampleSite/hugo.toml)
 
 ```yaml
 security:
@@ -33,6 +33,10 @@ caches:
   getresource:
     dir: ":cacheDir/:project"
     maxAge: 8760h             # remember for a year
+
+mediaTypes:
+  image/x-icon:
+    suffixes: [ico]           # for ico icons
 ```
 
 ## Original readme opening section

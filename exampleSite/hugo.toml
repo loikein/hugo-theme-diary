@@ -25,11 +25,11 @@ paginate = 3
    category = "categories"
 
 # link-preview setup
+[security.http]
+mediaTypes = [ "^application/manifest\\+json$" ]
 [caches.getresource]
 dir = ":cacheDir/:project"
 maxAge = "8760h"
-
-# link-preview setup
 [mediaTypes."image/x-icon"]
 suffixes = [ "ico" ]
 

@@ -47,3 +47,41 @@ $nav-item-active-color-emphasis: 20%;
 
 $h1: 30px;
 $h-diff: 3px;
+
+:root {
+  --hr-height: 1.5rem;
+  --archive-indent: 3.5rem;
+  --mark: rgba(65, 180, 241, 0.2);
+  --dark-gray: #777;
+  --light-gray: #ccc;
+  --white: #FFF;
+  --page-margin: 35px;
+  text-underline-position: under;
+}
+
+@media screen and (max-width:1020px) {
+  :root{
+    --page-margin: 20px;
+  }
+}
+
+body.night {
+  --dark-gray: #999;
+  --gray: #aaa;
+  --light-gray: #555;
+}
+
+@font-face {
+  font-display: swap;
+}
+
+:focus {
+  outline: medium auto currentColor;
+  outline: medium auto invert;
+  outline: 5px auto -webkit-focus-ring-color;
+}
+
+::selection {
+  /* color: #fcfcfc; */
+  background: rgba(65, 180, 241, 0.3);
+}

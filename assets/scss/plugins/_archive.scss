@@ -1,0 +1,32 @@
+.archive-body {
+  margin-top: -11px;
+}
+
+.archive--year,
+h2.archive--year,
+body.night h2.archive--year {
+  color: var(--gray);
+}
+
+.archive--year:first-of-type,
+h2.archive--year:first-of-type,
+body.night h2.archive--year:first-of-type {
+  margin-top: 0;
+}
+
+.archive--list-item {
+  text-indent: calc(-1 * var(--archive-indent) - 1rem);
+  padding-left: calc(var(--archive-indent) + 0.3rem);
+  list-style:none;
+}
+
+.archive--date {
+  display: inline-block;
+  width: var(--archive-indent);
+  padding-left: calc(var(--archive-indent) + 1rem);
+  font-family: fira mono,cousine,Monaco,Menlo,source code pro,monospace;
+}
+
+.post-item-summary {
+  color: #676D71;
+}

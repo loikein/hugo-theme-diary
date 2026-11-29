@@ -15,6 +15,10 @@
     font-size: $toc-size;
   }
 
+  a {
+    text-decoration: none;
+  }
+
   body.night & * {
     color: var(--color-text);
   }
@@ -27,7 +31,15 @@
   }
 
   .toc-content {
-    padding: 20px;
+    padding-left: var(--page-margin);
+
+    &>ul {
+      padding: 0;
+
+      &>ul {
+        padding: 0;
+      }
+    }
   }
 
   .toc-active {

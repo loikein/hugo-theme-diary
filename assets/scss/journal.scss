@@ -12,22 +12,23 @@
 @import "pagination";
 @import "toc";
 
-@import "plugins/skip-to-main";
-@import "plugins/comment";
-@import "plugins/numbered";
-@import "plugins/dl";
-@import "plugins/latex";
-@import "plugins/search";
-@import "plugins/pagefind";
+@import "plugins/archive";
 @import "plugins/codefence";
+@import "plugins/comment";
+@import "plugins/dl";
 @import "plugins/copy-code";
+@import "plugins/latex";
+@import "plugins/numbered";
+@import "plugins/pagefind";
+@import "plugins/skip-to-main";
+
 
 @import "shortcodes/cols";
-@import "shortcodes/kbd";
 @import "shortcodes/diffcode";
+@import "shortcodes/japanese-accent";
+@import "shortcodes/kbd";
+@import "shortcodes/sns-embed";
 @import "shortcodes/preview";
 @import "shortcodes/video-embed";
-@import "shortcodes/sns-embed";
-@import "shortcodes/japanese-accent";
 
 @import "custom"
