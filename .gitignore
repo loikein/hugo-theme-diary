@@ -9,10 +9,13 @@
 # folders
 /public/
 thumbnails/
-exampleSite/
 draft/
 migration/
 /content/drafts/
 _gen/
 static/_pagefind
 static/pagefind
+
+# drafts
+assets/js/code-whitespace.js
+assets/scss/_fonts.scss
